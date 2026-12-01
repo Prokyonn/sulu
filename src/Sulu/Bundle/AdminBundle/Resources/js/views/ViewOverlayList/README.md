@@ -1,7 +1,10 @@
 The view-overlay-list is registered with the key `sulu_admin.view_overlay_list`.
 It shows a List container with a toolbar. The actions that are displayed in the toolbar can be configured using the route's options.
 In contrast to the default list, the view-overlay-list opens any registered view in an overlay with its own router for
-adding and editing items. The page URL and the toolbar of the page do not change while the overlay is open.
+adding and editing items. The page URL and the toolbar of the page do not change while the overlay is open. The overlay
+itself is the [`ViewOverlay`](#viewoverlay) container.
+
+> **_NOTE:_** This view is experimental, can be changed in the future and is not covered by our BC promise.
 
 | Option                               | Description                                                                   |
 |--------------------------------------|-------------------------------------------------------------------------------|
@@ -15,8 +18,8 @@ adding and editing items. The page URL and the toolbar of the page do not change
 |                                      | clicked. It gets the `id` and the `locale` as attributes.                     |
 | routerAttributesToOverlayFormRequest | Array of attributes that are passed from the [`Router`](#router) to the add   |
 |                                      | and the edit view, e.g. the id of the resource the list belongs to.           |
-| addOverlayTitle                      | Title (or translation key) that is displayed in the add overlay.              |
-| editOverlayTitle                     | Title (or translation key) that is displayed in the edit overlay.             |
+| addOverlayTitle                      | Title (or translation key) used as accessible name of the add overlay.        |
+| editOverlayTitle                     | Title (or translation key) used as accessible name of the edit overlay.       |
 | overlaySize                          | Size of the overlay, `small` (default) or `large`.                            |
 | title                                | Title (or translation key) that is displayed above the actual list.           |
 | adapters                             | Array of list-adapters that are available to the user to display the list.    |
@@ -31,3 +34,6 @@ adding and editing items. The page URL and the toolbar of the page do not change
 | selectable                           | Boolean that defines if the items of the list should be selectable.           |
 | routerAttributesToListRequest        | Array of attributes that are passed from the [`Router`](#router) to the       |
 |                                      | `ListStore`. They will be appended to the requests sent from the `ListStore`. |
+
+The views in the overlay get no other attributes of the page than the ones set in `routerAttributesToOverlayFormRequest`.
+Localized views need a list with `locales`.
