@@ -84,3 +84,7 @@ there an object can be returned, which will be used to supplement the attributes
 will merge these returned attributes with the attributes that has been passed to its `navigate` call. The default
 attributes of the route will only be applied if neither the attributes are passed nor set in the
 `getDerivedRouteAttributes` call.
+
+A second `ViewRenderer`, like the one of the [`ViewOverlay`](#viewoverlay), can pass a `toolbarStoreKey` to keep the
+views from replacing the [`Toolbar`](#toolbar) of the page, and `sidebarAvailable={false}` if it has no
+[`Sidebar`](#sidebar).

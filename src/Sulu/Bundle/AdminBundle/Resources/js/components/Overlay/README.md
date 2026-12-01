@@ -116,3 +116,8 @@ const [loading, setLoading] = React.useState(false);
     </Overlay>
 </div>
 ```
+
+A `toolbar` element replaces the header, e.g. in the [`ViewOverlay`](#viewoverlay). The close button moves into the
+toolbar, and the `title` is not visible but names the overlay for screen readers. With a toolbar, the close button shows
+a check mark while `closeSuccessMessage` is set, and the message is announced. The `snackbar` prop takes your own
+snackbar elements, which are shown below the header or toolbar.

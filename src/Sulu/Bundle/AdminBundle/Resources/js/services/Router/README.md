@@ -197,3 +197,6 @@ router.addUpdateRouteHook(hook, 512); // The second hook will not be executed, b
 
 router.navigate('test'); // This navigation will no happen because of the above hook
 ```
+
+A `Router` accepts any history object, e.g. an in-memory one, to navigate without changing the URL of the page. Call its
+`destroy` method as soon as such a router is not needed anymore, so it removes its listeners.

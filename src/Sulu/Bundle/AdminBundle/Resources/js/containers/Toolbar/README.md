@@ -4,6 +4,10 @@ configuration object as the second and optionally the `storeKey` of the store yo
 If you don't define a `storeKey` the default store will be used. In most cases the given component would be some kind 
 of a page or view component in which the Toolbar will be placed.
 
+A view rendered in a [`ViewOverlay`](#viewoverlay) uses the store of the overlay instead of the default one. A `storeKey`
+you define yourself is kept. The overlay renders its `Toolbar` with `behaviour="overlay"`, which hides the back button
+and the snackbars. The snackbars of a store can be rendered somewhere else with `ToolbarSnackbars`.
+
 The configuration object describes how the Toolbar should be rendered and the kind of inputs and controls it should 
 offer.
 
